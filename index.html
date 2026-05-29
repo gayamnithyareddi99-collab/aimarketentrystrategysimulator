@@ -593,7 +593,6 @@ footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
 </style>
 </head>
 <body>
-
 <!-- NAVBAR -->
 <nav class="navbar">
   <a class="nav-logo" onclick="showPage('home')">
@@ -617,11 +616,24 @@ footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
   <div class="nav-right">
     <button class="btn-demo-nav" onclick="showPage('contact')">Request Demo</button>
     <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
   </div>
 </nav>
 
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('process');closeMobile()">Process</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Request Demo →</button>
+</div>
 
 <!-- PAGE: HOME -->
 <div class="page active" id="page-home">
