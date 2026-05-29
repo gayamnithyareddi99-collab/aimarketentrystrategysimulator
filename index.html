@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Market-Entry Strategy Simulator | Decode Success. Scale with Confidence.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  /* AI Market-Entry Strategy Simulator Colours: Deep Navy, Electric Blue, Cyan Accent */
+  --blue:#0A2463;
+  --blue-light:#1B4FD8;
+  --blue-dim:#063099;
+  --blue-dark:#051744;
+  --blue-deeper:#020D2B;
+
+  --accent:#00C6FF;
+  --accent-light:#CCF2FF;
+  --accent-dim:#0097CC;
+
+  --nav-bg:#0A2463;
+  --footer-bg:#020D2B;
+
+  --bg-white:#F4F8FF;
+  --bg-light:#E8F0FE;
+  --bg-section:#D0E4FF;
+  --bg-card:#FFFFFF;
+
+  --card-border:rgba(10,36,99,0.15);
+  --card-border-strong:rgba(10,36,99,0.35);
+
+  --text-dark:#050F2C;
+  --text-mid:#1A2A6B;
+  --text-muted:#4A5FA0;
+  --text-light:#7A8FCC;
+  --white:#FFFFFF;
+
+  --nav-h:72px;
+  --max-w:1200px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --display:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-light);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+img{display:block;max-width:100%;}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:var(--nav-bg);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,198,255,0.2);
+  z-index:1000;display:flex;align-items:center;
+  padding:0 clamp(16px,5vw,60px);
+  justify-content:space-between;
+  transition:border-color 0.3s;
+  box-shadow:0 2px 24px rgba(10,36,99,0.4);
+}
+.nav-logo{
+  font-family:var(--display);font-size:16px;font-weight:800;
+  color:var(--white);letter-spacing:-0.3px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,rgba(0,198,255,0.3),rgba(27,79,216,0.4));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,198,255,0.3);
+  border:1px solid rgba(0,198,255,0.4);
+}
+.nav-logo-icon svg{width:22px;height:22px;fill:none;stroke:#00C6FF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:9px;font-family:var(--mono);font-weight:500;color:rgba(0,198,255,0.8);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{
+  background:none;border:none;
+  color:rgba(255,255,255,0.85);
+  font-size:11px;font-weight:600;
+  padding:8px 12px;border-radius:7px;
+  transition:all 0.22s var(--ease);
+  cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;
+  position:relative;white-space:nowrap;
+}
+.nav-links li button:hover{color:#fff;background:rgba(0,198,255,0.15);}
+.nav-links li button.active{color:#00C6FF;background:rgba(0,198,255,0.12);}
+.nav-links li button.active::after{
+  content:'';position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:14px;height:2px;
+  background:var(--accent);border-radius:2px;
+}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{
+  background:linear-gradient(135deg,var(--accent),var(--blue-light));
+  color:#fff;border:none;padding:9px 20px;border-radius:8px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:all 0.22s;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 2px 12px rgba(0,198,255,0.35);
+}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,198,255,0.5);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:#00C6FF;border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;width:100%;
+  background:var(--blue-dark);backdrop-filter:blur(20px);
+  padding:12px 20px 20px;flex-direction:column;gap:2px;
+  z-index:999;border-bottom:1px solid rgba(0,198,255,0.15);
+  animation:slideDown 0.25s var(--ease-out);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{
+  background:none;border:none;color:rgba(255,255,255,0.8);
+  font-size:13px;font-weight:600;padding:13px 12px;
+  border-bottom:1px solid rgba(0,198,255,0.08);
+  cursor:pointer;font-family:var(--mono);text-align:left;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color 0.2s,background 0.2s;border-radius:6px;
+}
+.mobile-nav button:hover{color:#00C6FF;background:rgba(0,198,255,0.08);}
+.mobile-nav .mob-cta{
+  margin-top:8px;background:linear-gradient(135deg,var(--accent),var(--blue-light));
+  color:#fff;border:none;padding:13px;
+  border-radius:8px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--mono);
+}
+
+/* ─── PAGE SYSTEM ─────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTION COMMONS ─────────────────────────────────── */
+.label-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue-dim);margin-bottom:14px;
+}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--accent);}
+.label-tag-white{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(0,198,255,0.9);margin-bottom:14px;
+}
+.label-tag-white::before{content:'';width:20px;height:1px;background:rgba(0,198,255,0.6);}
+
+.section-h2{
+  font-family:var(--display);font-size:clamp(28px,3.5vw,52px);
+  font-weight:800;line-height:1.1;letter-spacing:-0.8px;
+  margin-bottom:10px;
+}
+.section-h2.blue-txt{color:var(--blue-dark);}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-blue{background:linear-gradient(90deg,var(--accent),transparent);}
+.divider-white{background:linear-gradient(90deg,rgba(0,198,255,0.8),transparent);}
+.divider-center{margin:16px auto 28px;}
+
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.para-light{color:rgba(255,255,255,0.85);line-height:1.85;font-size:17px;}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--accent),var(--blue-light));
+  color:var(--white);padding:13px 28px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:12px;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,198,255,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,198,255,0.5);}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--accent);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);background:none;cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(0,198,255,0.08);border-color:var(--blue-light);}
+
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-white:hover{transform:translateY(-2px);background:var(--accent-light);box-shadow:0 8px 28px rgba(0,0,0,0.2);}
+
+/* ─── STATUS BADGES ─────────────────────────── */
+.risk-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;
+}
+.risk-blue{background:rgba(10,36,99,0.1);color:var(--blue-dim);border:1px solid rgba(10,36,99,0.25);}
+.risk-light{background:rgba(0,198,255,0.12);color:var(--blue-dark);border:1px solid rgba(0,198,255,0.3);}
+.risk-green{background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(140deg,#E8F0FE 0%,#CCE4FF 40%,#B8D4FF 100%);
+  padding:clamp(60px,10vw,100px) 0 clamp(50px,8vw,80px);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,198,255,0.15) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:-100px;left:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(10,36,99,0.08) 0%,transparent 70%);
+}
+.hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,4vw,60px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);
+  align-items:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,198,255,0.15);border:1px solid rgba(0,198,255,0.4);
+  border-radius:30px;padding:6px 16px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--blue-dark);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{
+  font-family:var(--display);font-size:clamp(34px,5vw,64px);
+  font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:var(--text-dark);
+  margin-bottom:6px;
+}
+h1 .blue{color:var(--blue-light);}
+h1 .dark-blue{color:var(--accent-dim);}
+.hero-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),var(--blue-light));border-radius:2px;margin:20px 0;}
+.hero-body{font-size:17px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+.hero-mini-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-mini-card{
+  background:rgba(255,255,255,0.85);
+  border:1px solid rgba(0,198,255,0.25);
+  border-radius:12px;padding:14px 18px;min-width:140px;
+  backdrop-filter:blur(8px);
+}
+.hero-mini-card strong{
+  display:block;font-family:var(--display);
+  font-size:22px;font-weight:800;color:var(--blue-dark);
+}
+.hero-mini-card span{font-size:11px;color:var(--text-muted);font-family:var(--mono);}
+
+/* DASHBOARD CARD */
+.score-card{
+  background:#fff;border-radius:18px;
+  border:1px solid rgba(0,198,255,0.2);
+  padding:24px;box-shadow:0 8px 40px rgba(10,36,99,0.15);
+}
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.score-card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.dashboard-title{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--accent);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+.score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(10,36,99,0.07);}
+.score-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.score-icon.blue-bg{background:rgba(10,36,99,0.1);color:var(--blue-dim);}
+.score-icon.light-bg{background:rgba(0,198,255,0.15);color:var(--accent-dim);}
+.score-icon.green-bg{background:rgba(16,185,129,0.1);color:#059669;}
+.score-lbl{flex:1;font-size:12px;color:var(--text-muted);}
+.score-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;background:linear-gradient(135deg,rgba(10,36,99,0.06),rgba(0,198,255,0.1));border-radius:12px;border:1px solid rgba(0,198,255,0.2);}
+.score-big-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--blue-light);line-height:1;}
+.score-big-info .label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big-info .sub{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);}
+
+/* ─── STATS STRIP ─────────────────────────────────────── */
+.section-blue{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-deeper) 100%);
+  padding:clamp(60px,8vw,96px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;
+}
+.stat-card{
+  background:rgba(0,198,255,0.07);border:1px solid rgba(0,198,255,0.18);
+  border-radius:16px;padding:clamp(20px,3vw,30px);
+  text-align:center;transition:transform 0.25s,border-color 0.25s;
+}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(0,198,255,0.38);}
+.stat-num{font-family:var(--display);font-size:clamp(32px,4vw,48px);font-weight:800;color:var(--accent);margin-bottom:10px;}
+.stat-lbl{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;}
+
+/* ─── PLATFORM SECTION ─────────────────────────────────── */
+.platform-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.platform-sub{max-width:760px;margin-bottom:44px;color:var(--text-mid);}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.platform-card{
+  background:#fff;border:1px solid rgba(10,36,99,0.12);
+  border-radius:18px;overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+  box-shadow:0 2px 12px rgba(10,36,99,0.06);
+}
+.platform-card:hover{border-color:rgba(0,198,255,0.45);box-shadow:0 12px 40px rgba(10,36,99,0.14);transform:translateY(-3px);}
+.platform-img-wrap{width:100%;height:200px;overflow:hidden;position:relative;}
+.platform-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.platform-img-wrap .img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(10,36,99,0.7),rgba(0,198,255,0.3));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:#fff;
+}
+.platform-img-wrap .img-overlay i{font-size:40px;opacity:0.9;}
+.platform-img-wrap .img-overlay span{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0.85;}
+.platform-card .inner{padding:22px;}
+.element-badge{
+  display:inline-block;background:rgba(0,198,255,0.12);
+  color:var(--blue-dim);border-radius:6px;
+  padding:3px 10px;font-family:var(--mono);font-size:9px;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:12px;border:1px solid rgba(0,198,255,0.25);
+}
+.platform-card h3{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:10px;line-height:1.3;}
+.platform-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+.more-text{display:none;font-size:13px;color:var(--text-muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,198,255,0.1);}
+.platform-card.open .more-text{display:block;}
+.expand-btn{
+  margin-top:16px;background:none;border:1px solid rgba(0,198,255,0.35);
+  color:var(--blue-dim);padding:7px 18px;border-radius:7px;
+  font-size:11px;font-weight:700;cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;transition:all 0.2s;
+}
+.expand-btn:hover{background:rgba(0,198,255,0.08);border-color:var(--accent);}
+
+/* ─── WHY SECTION ─────────────────────────────────────── */
+.why-section{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+.why-card{
+  background:#fff;border:1px solid rgba(10,36,99,0.1);
+  border-radius:16px;padding:clamp(20px,3vw,30px);
+  transition:border-color 0.25s,box-shadow 0.25s;
+}
+.why-card:hover{border-color:rgba(0,198,255,0.4);box-shadow:0 8px 28px rgba(10,36,99,0.1);}
+.why-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(10,36,99,0.1),rgba(0,198,255,0.15));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;font-size:20px;color:var(--blue-light);
+  border:1px solid rgba(0,198,255,0.2);
+}
+.why-card h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.why-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+
+/* ─── SECTION LIGHT / ALT ─────────────────────────────── */
+.section-light{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.section-alt{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+
+/* ─── MARKET CHARTS ─────────────────────────────────────── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.chart-card{
+  background:#fff;border:1px solid rgba(10,36,99,0.1);
+  border-radius:18px;padding:24px;
+  box-shadow:0 4px 16px rgba(10,36,99,0.06);
+}
+.chart-card h4{font-family:var(--display);font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.chart-card p{font-size:12px;color:var(--text-muted);margin-bottom:20px;font-family:var(--mono);}
+.chart-wrap{height:260px;position:relative;}
+
+/* ─── ABOUT PAGE ─────────────────────────────────────────── */
+.about-hero{
+  background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 60%,#90C0FF 100%);
+  padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);
+  position:relative;overflow:hidden;
+}
+.about-hero::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,198,255,0.15) 0%,transparent 70%);
+}
+.about-hero .container{position:relative;z-index:1;}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.founder-card{
+  background:#fff;border:1px solid rgba(10,36,99,0.12);
+  border-radius:18px;padding:clamp(20px,3vw,36px);
+  box-shadow:0 4px 20px rgba(10,36,99,0.08);
+}
+.founder-img{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--blue-light));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;}
+.founder-card h3{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.founder-card .role{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:14px;}
+.founder-card p{font-size:13px;color:var(--text-muted);line-height:1.8;}
+.founder-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.f-badge{background:rgba(0,198,255,0.1);border:1px solid rgba(0,198,255,0.25);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--blue-dim);letter-spacing:0.5px;}
+
+/* ─── FAQ ─────────────────────────────────────────────── */
+.faq-wrap{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.faq-item{background:#fff;border:1px solid rgba(10,36,99,0.12);border-radius:14px;overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:16px;}
+.faq-q h4{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text-dark);}
+.faq-icon{font-size:20px;font-weight:300;color:var(--accent);flex-shrink:0;transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-body{display:none;padding:0 22px 18px;font-size:14px;color:var(--text-muted);line-height:1.8;border-top:1px solid rgba(0,198,255,0.1);}
+.faq-item.open .faq-body{display:block;}
+
+/* ─── PRICING ─────────────────────────────────────────── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;}
+.price-card{
+  background:#fff;border:1px solid rgba(10,36,99,0.12);
+  border-radius:18px;padding:clamp(22px,3vw,36px);
+  position:relative;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;
+  box-shadow:0 4px 16px rgba(10,36,99,0.06);
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(10,36,99,0.14);}
+.price-card.featured{
+  border:2px solid var(--accent);
+  box-shadow:0 8px 40px rgba(0,198,255,0.2);
+  transform:scale(1.03);
+}
+.price-card.featured:hover{transform:scale(1.03) translateY(-4px);}
+.featured-label{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--accent),var(--blue-light));
+  color:#fff;padding:4px 18px;border-radius:20px;
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.price-tier{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:8px;}
+.price-title{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:12px;}
+.price-amount{font-family:var(--display);font-size:clamp(34px,4vw,48px);font-weight:800;color:var(--blue-dark);line-height:1;}
+.price-amount span{font-size:16px;font-weight:500;color:var(--text-muted);}
+.price-desc{font-size:13px;color:var(--text-muted);margin:12px 0 20px;line-height:1.6;}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.price-features li{font-size:13px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;}
+.price-features li::before{content:'✓';color:var(--accent-dim);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* ─── PROCESS ─────────────────────────────────────────── */
+.process-step{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(30px,5vw,72px);align-items:center;
+  margin-bottom:clamp(56px,8vw,96px);
+}
+.process-step:last-child{margin-bottom:0;}
+.step-num{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:12px;}
+.step-h3{font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;}
+.step-p{color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;}
+.step-img{width:100%;aspect-ratio:16/10;border-radius:16px;border:1px solid rgba(0,198,255,0.2);overflow:hidden;box-shadow:0 8px 32px rgba(10,36,99,0.12);}
+.step-img img{width:100%;height:100%;object-fit:cover;}
+
+/* Image placeholders */
+.img-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#D0E4FF,#B8D4FF,#90C0FF);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;color:var(--blue-dark);
+}
+.img-placeholder i{font-size:48px;opacity:0.6;}
+.img-placeholder span{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0.7;}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px;
+}
+.contact-form{
+  background:#fff;border:1px solid rgba(10,36,99,0.12);
+  border-radius:20px;padding:clamp(24px,4vw,40px);
+  box-shadow:0 4px 24px rgba(10,36,99,0.08);
+}
+.contact-form h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:6px;}
+.contact-form p{font-size:14px;color:var(--text-muted);margin-bottom:28px;line-height:1.6;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text-mid);margin-bottom:6px;font-family:var(--mono);letter-spacing:0.5px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 16px;border:1.5px solid rgba(10,36,99,0.15);
+  border-radius:10px;font-size:14px;font-family:var(--font);
+  color:var(--text-dark);background:#fff;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,198,255,0.12);}
+.form-group textarea{min-height:120px;resize:vertical;}
+.contact-info{display:flex;flex-direction:column;gap:0;}
+.contact-info h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:16px;}
+.contact-info p{font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;}
+.contact-detail{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(10,36,99,0.08);}
+.contact-detail .icon{width:44px;height:44px;background:rgba(0,198,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--accent-dim);flex-shrink:0;font-size:18px;}
+.contact-detail .text strong{display:block;font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:2px;}
+.contact-detail .text span{font-size:13px;color:var(--text-muted);}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-brand{font-family:var(--display);font-size:20px;font-weight:800;color:#fff;margin-bottom:14px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:20px;}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;}
+.footer-badge{background:rgba(0,198,255,0.1);border:1px solid rgba(0,198,255,0.2);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:rgba(0,198,255,0.8);letter-spacing:0.5px;}
+.footer-col-title{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:16px;}
+.footer-col{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:13px;color:rgba(255,255,255,0.6);cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:#00C6FF;}
+.footer-bottom-bar{border-top:1px solid rgba(255,255,255,0.08);padding:20px 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-bottom-bar p{font-size:12px;color:rgba(255,255,255,0.4);font-family:var(--mono);}
+.footer-bottom-bar p span{color:rgba(0,198,255,0.7);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.45);cursor:pointer;font-family:var(--mono);transition:color 0.2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,0.8);}
+
+/* ─── COMPARISON TABLE ───────────────────────── */
+.comp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:40px;border-radius:16px;border:1px solid rgba(10,36,99,0.12);box-shadow:0 4px 16px rgba(10,36,99,0.06);}
+.comp-table{width:100%;border-collapse:collapse;background:#fff;}
+.comp-table th{background:linear-gradient(135deg,var(--blue-dark),var(--blue-deeper));color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:16px 18px;text-align:left;}
+.comp-table th:first-child{border-radius:16px 0 0 0;}
+.comp-table th:last-child{border-radius:0 16px 0 0;}
+.comp-table td{padding:14px 18px;font-size:13px;color:var(--text-mid);border-bottom:1px solid rgba(10,36,99,0.07);}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:hover td{background:rgba(0,198,255,0.02);}
+.comp-table td:first-child{font-weight:600;color:var(--text-dark);}
+.comp-table .yes{color:#059669;font-weight:700;}
+.comp-table .no{color:#94a3b8;font-weight:500;}
+.comp-table .highlight-col{background:rgba(0,198,255,0.05);}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .btn-demo-nav{display:none;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-inner > div:last-child{display:none;}
+  .hero .hero-mini-stats{display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .platform-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.featured{transform:scale(1);}
+  .process-step{grid-template-columns:1fr;gap:28px;}
+  .step-img{aspect-ratio:16/9;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .charts-grid{grid-template-columns:1fr;}
+  .founders-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-bottom-bar{flex-direction:column;align-items:flex-start;gap:10px;}
+  .footer-bottom-links{flex-wrap:wrap;gap:12px;}
+  [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:1fr !important;}
+  .addons-grid{grid-template-columns:1fr !important;}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .hero-mini-stats{flex-direction:column;}
+  .hero-mini-card{min-width:unset;width:100%;}
+  .btn-primary,.btn-secondary,.btn-white{width:100%;justify-content:center;}
+  .footer-bottom-links{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-text">
+      AI Market-Entry Simulator
+      <span>Decode Success · Scale with Confidence</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><button id="nav-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">Process</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Request Demo</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- PAGE: HOME -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          UK's Premier AI Market-Entry Strategy Platform for SMEs
+        </div>
+        <h1>
+          Simulate.<br>
+          <span class="blue">Validate.</span>
+          <span class="dark-blue"> Execute.</span>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">
+          AI Market-Entry Strategy Simulator is an AI-powered decision intelligence platform that models, tests, and optimises market-entry strategies  helping UK SMEs reduce risk, validate decisions, and accelerate global expansion. Bridging the Strategic Intelligence Gap for independent businesses.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Book a Platform Demo</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+      </div>
+      <!-- DASHBOARD -->
+      <div>
+        <div class="score-card">
+          <div class="score-card-top">
+            <div>
+              <div class="score-card-label">AI Market-Entry Simulator · Live Engine</div>
+              <h3 class="dashboard-title">Strategy Intelligence Dashboard</h3>
+            </div>
+            <div class="live-dot-wrap"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">ME</div>
+            <span class="score-lbl">Market Entry Risk Reduction</span>
+            <span class="score-val">45% ↓ Reduction</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon green-bg">TL</div>
+            <span class="score-lbl">Time to Launch</span>
+            <span class="score-val">50% ↑ Faster</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon light-bg">SA</div>
+            <span class="score-lbl">Strategy Accuracy</span>
+            <span class="score-val">80% ↑ Improved</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">RI</div>
+            <span class="score-lbl">ROI Predictability</span>
+            <span class="score-val">70% ↑ Increase</span>
+          </div>
+          <div class="score-big">
+            <div class="score-big-num">78<span style="font-size:24px;">%</span></div>
+            <div class="score-big-info">
+              <div class="label">Entry Success Probability</div>
+              <div class="sub">High Potential · AI Governed · Southeast Asia #1 Market</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">The UK SME Strategic Intelligence Crisis</div>
+      <h2 class="section-h2 white">UK SMEs Are Losing Billions to<br>Strategic Intelligence Gaps.</h2>
+      <div class="section-divider divider-white"></div>
+      <p class="para-light" style="max-width:760px;">
+        At the start of 2025, there were 5.6 million private sector businesses in the UK, yet approximately 280,000 fail annually  a rate of 9.8–11.1%. Research shows 60% of small businesses fail within five years, costing the UK economy an estimated £90 billion in indirect losses. Most SMEs rely on intuition-based decision-making, static spreadsheets, and incomplete market research  lacking access to probabilistic modelling that enterprise multinationals use. AI Market-Entry Strategy Simulator bridges this critical gap.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">£90B</div>
+          <div class="stat-lbl">Annual indirect losses to the UK economy from SME business failures and poor strategic decision-making</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">60%</div>
+          <div class="stat-lbl">Of UK small businesses fail within their first five years due to the Strategic Intelligence Gap</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">53%</div>
+          <div class="stat-lbl">Of UK entrepreneurs are prevented by fear of failure from pursuing viable market expansion opportunities</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">85%</div>
+          <div class="stat-lbl">Of AI & predictive automation adoption occurs in multinationals  only 15% of SMEs have machine-executable strategy tools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM PREVIEW -->
+  <section class="platform-section">
+    <div class="container">
+      <div class="label-tag">Core Intelligence Modules</div>
+      <h2 class="section-h2 dark">Five Engines. One Complete AI Strategy Intelligence OS.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark platform-sub">
+        AI Market-Entry Strategy Simulator combines AI Strategy Modeling, Market Simulation, Risk Prediction, Scenario Analysis, and Expansion Optimisation into one unified SaaS platform  no manual analyst required, real-time, data-driven.
+      </p>
+      <div class="platform-grid">
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-overlay">
+              <img src="aimarket1.jpg" class="process-img">
+              <span>AI Strategy Modeling</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 01</div>
+            <h3>Expansion Intelligence Engine</h3>
+            <p>Ingests comparable market signals and real-time operational constraints, parsing macro-economic nuances and mapping them into a structured Expansion Strategy Ontology (ESO).</p>
+            <div class="more-text">
+              The Expansion Intelligence Engine captures hidden market friction within diverse geographic and sector categories and stores them as structured, benchmarked strategy objects. Based on deep-learning demand modelling and scenario-based forecasting, the system detects the specific "Success DNA" of a business model  such as local pricing sensitivity, supply chain resilience, and competitor saturation lag.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-overlay">
+              <img src="aimarket2.jpg" class="process-img">
+              <span>Market Simulation Engine</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 02</div>
+            <h3>Reverse-Outcome Simulation Engine</h3>
+            <p>Quantifies revenue probability, identifies "strategic friction", and maps successful entries to real-world capital preservation  enabling what-if scenario testing before capital is committed.</p>
+            <div class="more-text">
+              The Reverse-Outcome Simulation Engine identifies in real-time the exact business conditions required to reach a specific financial target. Unlike static forecasts, it identifies the "break-even path" before capital is committed, providing a closed-loop outcome optimisation model that generates comprehensive Market Readiness Audits.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-overlay">
+              <img src="aimarket3.jpg" class="process-img">
+              <span>Risk Prediction</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 03</div>
+            <h3>Expansion Delta Diagnostics (EDD)</h3>
+            <p>Automatically diagnoses the root causes of potential strategy failure  demand saturation, energy-cost lag, competitor pressure  by analysing the delta between expected revenue and risk-loss velocity.</p>
+            <div class="more-text">
+              The EDD mechanism identifies "strategic friction" observed in high-volume UK SME data. The system learns to self-calibrate growth pathways based on historical success trends. Validated with a 70% reduction in strategic planning time by automatically identifying operational constraints that require immediate remediation.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section class="why-section">
+    <div class="container">
+      <div class="label-tag">Why AI Market-Entry Strategy Simulator</div>
+      <h2 class="section-h2 dark">Built for the Intelligence Era.<br>Not Just a Dashboard with a Forecast Badge.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-dna"></i></div>
+          <h4>Success DNA Fingerprinting</h4>
+          <p>Uses machine learning to identify and "fingerprint" the patterns of successful market entries in structurally similar businesses  benchmarking and cloning optimal growth logic across diverse regions and sectors.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-sitemap"></i></div>
+          <h4>Expansion Strategy Ontology (ESO)</h4>
+          <p>A proprietary schema converting raw economic data into structured "Strategy Objects"  preserving the nuanced risks of specific sectors during transition to simulation. Allows organisations to move beyond static spreadsheets.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-network-wired"></i></div>
+          <h4>Federated Strategy Logic Network</h4>
+          <p>Architectural federated learning enabling sharing of anonymous "Success DNA" benchmarks across UK SMEs  allowing each business to leverage sector-wide trends without revealing private commercial data.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-plug"></i></div>
+          <h4>Infrastructure-Agnostic Integration</h4>
+          <p>Built to sit above any underlying data source  internal ERP, local footfall sensors, or open market data  ensuring operators are never locked into a single software ecosystem as they expand.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-leaf"></i></div>
+          <h4>ESG & UK GDPR Aligned</h4>
+          <p>Fully compliant with UK Principles-Based AI Framework and UK GDPR guidance, providing audit-ready strategic resilience reporting aligned with 2025 SME performance and Net Zero transition targets.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-pound-sign"></i></div>
+          <h4>SME-Optimised Pricing</h4>
+          <p>Tiered SaaS from just £50/month  giving independent UK SMEs enterprise-level predictive strategy intelligence without the cost of bespoke consultancy or dedicated data science teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page home -->
+
+
+<!-- PAGE: ABOUT -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div class="label-tag">About Us</div>
+      <h2 class="section-h2 dark">Built by an Analyst Who Understands<br><span style="color:var(--blue-dark);">the Strategic Intelligence Gap.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">AI Market-Entry Strategy Simulator is a UK-based SaaS venture founded by Dilip Podishetty  combining MBA-level expertise in Business Analytics and Digital Strategy with a deep understanding of the bottom-up risk facing UK's 5.6 million SMEs. Dilip has built a platform that transforms expansion planning from intuitive guesswork into data-supported probabilistic modelling.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Get in Touch</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Vision & Mission</div>
+      <h2 class="section-h2 dark">To Be the Global Standard for<br>"StrategyOps" for Independent Businesses.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-eye"></i></div>
+          <h4>Our Vision</h4>
+          <p>We aspire to be the global standard for "StrategyOps"  fostering a future in which market-entry decisions are automatically synchronised with real-world economic signals, ensuring continuous capital security and zero-gap expansion success for UK SMEs and beyond.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-bullseye"></i></div>
+          <h4>Our Mission</h4>
+          <p>To enable UK SMEs to move from "intuitive guesswork" to "data-supported probabilistic modelling" by leveraging a predictive expansion simulator that bridges the strategic intelligence gap and captures institutional Success DNA that is often lost to management turnover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Core Values</div>
+      <h2 class="section-h2 dark">What Drives Everything We Build</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-lightbulb"></i></div>
+          <h4>Innovation</h4>
+          <p>Continuous refinement of the "Signal-to-Simulation" models and Expansion Strategy Ontology to stay ahead of shifting UK economic indicators and consumer trends.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-crosshairs"></i></div>
+          <h4>Accuracy</h4>
+          <p>A commitment to strategic-data integrity and the elimination of "Strategic Lag" through multi-layered Uncertainty-Aware Confidence Decomposition.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-lock"></i></div>
+          <h4>Sovereignty</h4>
+          <p>Empowering independent founders to own their expansion decision logic as a proprietary and permanent "Strategic Equity" asset that stays within the business even after key managers depart.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <h4>Efficiency</h4>
+          <p>Making complex growth journeys manageable through machine-executable strategic pathways and low-friction cloud-native API integrations with existing UK business stacks.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-hands-helping"></i></div>
+          <h4>Stewardship</h4>
+          <p>Equipping SME owners and expansion leads with the automated foresight needed to scale business footprints without headcount-proportional capital risk.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-globe"></i></div>
+          <h4>ESG Impact</h4>
+          <p>Decreasing UK SME "Strategic Resource Waste" by 20–30% per expanding firm through precise Success DNA optimisation and geographic digital twinning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Founder</div>
+      <h2 class="section-h2 dark">The Person Behind<br>AI Market-Entry Strategy Simulator</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="founders-grid">
+        <div class="founder-card">
+          <div class="founder-img">DP</div>
+          <h3>Dilip Podishetty</h3>
+          <div class="role">Founder & CEO · Lead Strategy Analyst</div>
+          <p>Dilip Podishetty possesses a unique combination of strategic business analysis and digital marketing expertise, creating a profound "founder–problem–market fit" to lead the AI Market-Entry Strategy Simulator in the UK. His background bridges the gap between high-precision data interpretation and rigorous entrepreneurial growth strategies, providing first-hand expertise in the "Strategic Intelligence Gap" that causes 60% of UK SMEs to fail within their first five years.<br><br>As an MBA graduate with specialisation in Business Analytics and Digital Strategy, Dilip has a proven track record of converting complex market signals into actionable commercial insights. He leads the development of the Expansion Strategy Ontology (ESO) and the Reverse-Outcome Simulation Engine, transforming raw economic data and internal operational constraints into actionable strategic logic. Based in Luton, Bedfordshire  one of the UK's growing business hubs  he has designed the simulator specifically for the productivity needs and fiscal pressures of the British independent market.</p>
+          <div class="founder-badges">
+            <span class="f-badge">MBA · Business Analytics & Digital Strategy</span>
+            <span class="f-badge">Founder & CEO</span>
+            <span class="f-badge">Luton, Bedfordshire UK</span>
+            <span class="f-badge">Six Sigma DMAIC</span>
+            <span class="f-badge">Agile Scrum</span>
+            <span class="f-badge">SQL · Power BI · Tableau</span>
+          </div>
+        </div>
+        <div class="founder-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <h4 style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:16px;">Deep Domain Synergy</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin-bottom:20px;">While traditional business intelligence tools are often built by generalist software developers, Dilip unifies the worlds of Predictive Analytics and Growth Strategy. This background equips him with a hands-on understanding of how to link macro-economic metrics like interest rate shifts to local human outcomes like branch location selection.</p>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="contact-detail" style="border:none;padding:12px 0;">
+                <div class="icon"><i class="fas fa-star"></i></div>
+                <div class="text"><strong>Evidence-Based Strategy</strong><span>Direct exposure to the financial consequences of expansion failure through MBA background and data-driven digital marketing strategy experience.</span></div>
+              </div>
+              <div class="contact-detail" style="border:none;padding:12px 0;">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <div class="text"><strong>Complex Forensic/Strategic Logic</strong><span>Practical understanding of business modelling and requirements gathering through Six Sigma, SWOT/GAP Analysis, BPM, and SQL proficiency.</span></div>
+              </div>
+              <div class="contact-detail" style="border:none;padding:12px 0;">
+                <div class="icon"><i class="fas fa-rocket"></i></div>
+                <div class="text"><strong>Strategic Innovation Focus</strong><span>Awareness of the "Intelligence Gap" in the UK SME sector  converts market indicators into actionable logic grounded in technical efficiency.</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px;" onclick="showPage('contact')">Connect with Dilip →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page about -->
+
+
+<!-- PAGE: PLATFORM -->
+<div class="page" id="page-platform">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 60%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Full Platform</div>
+      <h2 class="section-h2 dark">Five Intelligence Engines.<br><span style="color:var(--blue-dark);">One AI Market-Entry Strategy Command Centre.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">Every feature is built specifically for the high-stakes UK SME expansion environment  not retrofitted from generic SaaS tools. Our proprietary Expansion Strategy Ontology and multi-model coordination translate complex market behaviours into actionable commercial intelligence that business owners actually need.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="platform-grid" style="grid-template-columns:repeat(2,1fr);gap:28px;">
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket4.jpg" class="process-img">
+              <span>AI Strategy Modeling</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 01 · AI Strategy Modeling</div>
+            <h3>Expansion Intelligence Engine & ESO</h3>
+            <p>The platform uses a sophisticated Expansion Intelligence Engine to ingest market signals and operational constraints, mapping them into a structured Expansion Strategy Ontology  allowing businesses to capture proprietary "Success DNA" often lost to management turnover.</p>
+            <div class="more-text">
+              The ESO is a proprietary schema that converts raw economic data into structured "Strategy Objects"  ensuring that the nuanced risks of specific sectors (retail, hospitality, ed-tech) are preserved during the transition to simulation. It enables rapid strategic uptake and captures the specific "expansion friction" in a particular UK postcode, which global giants cannot replicate without years of localised, outcome-specific business data.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket5.jpg" class="process-img">
+              <span>Market Simulation</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 02 · Market Simulation</div>
+            <h3>Reverse-Outcome Simulation Engine</h3>
+            <p>A diagnostic synchronisation logic that identifies the exact business conditions required to reach a specific financial target. Unlike static forecasts, the platform identifies the "break-even path" before capital is committed.</p>
+            <div class="more-text">
+              The Market Digital Twin Simulation virtually tests the impact of a proposed strategic change  adjusting pricing tiers or entering a new geographic zone  against historical market volatility to predict capital risks before real-world implementation. This phase proved the system can identify "Capital-at-Risk" scenarios with 89% accuracy, significantly outperforming traditional static financial projections.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket6.jpg" class="process-img">
+              <span>Risk Prediction</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 03 · Risk Prediction</div>
+            <h3>Explainable Strategy Risk Scoring Engine</h3>
+            <p>Maps real-world operational constraints onto simulated product launches or branch openings. When a macro-economic signal fluctuates, the platform automatically deconstructs the impact into a structured "Strategy Resilience Report".</p>
+            <div class="more-text">
+              Coupled with an Uncertainty-Aware Confidence Decomposition Layer, the system identifies exactly where a growth plan might break down  unrealistic revenue assumptions, hidden operational overheads, or supply chain bottlenecks  and provides management with actionable, evidence-based remediation steps. This ensures growing firms can scale across new regions without the decision-making bottleneck currently hampering traditional SME consultancy.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket7.jpg" class="process-img">
+              <span>Scenario Analysis</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 04 · Scenario Analysis</div>
+            <h3>Signal-to-Action Auto-Synthesis</h3>
+            <p>Automatically deconstructs a single market signal  competitor price drop, local footfall surge  into a complex, multi-step strategic workflow, removing the need for manual expert-to-data translation of growth needs.</p>
+            <div class="more-text">
+              Risk-Weighted Strategy Evolution is a self-optimising process where expansion plans for higher-risk markets are automatically prioritised and refined by the platform's "Simulation Pipeline". Strategic Loss Mitigation ensures new management can immediately utilise the established "Strategy DNA" and logic maps of their predecessors, eliminating institutional "brain drain" during rapid scaling.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket8.jpg" class="process-img">
+              <span>Expansion Optimisation</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 05 · Expansion Optimisation</div>
+            <h3>Federated Strategy Logic Network (FSLN)</h3>
+            <p>An architectural approach to federated learning enabling sharing of anonymous "Success DNA" benchmarks across UK SMEs  allowing each business to leverage sector-wide trends without revealing private commercial data.</p>
+            <div class="more-text">
+              The FSLN enables predictive models to improve through federated learning and anonymised benchmarking. Trends learned from high-performing retailers in London can be used to optimise the entry strategy for a service business in the North, creating a collective intelligence ecosystem. Provides Anonymised UK Performance Benchmarking  categorising interventions by business category, region, and growth stage.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap" style="height:220px;">
+            <div class="img-overlay" style="height:100%;">
+              <img src="aimarket9.jpg" class="process-img">
+              <span>Analytics & Reporting</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 06 · Analytics & Reporting</div>
+            <h3>Machine-in-the-Loop Growth Index</h3>
+            <p>A composite measure assessing the reliability of automated expansion workflows  reducing the manual-checking bottleneck and allowing for safe, governed scaling of new business branches with CFO-ready reports.</p>
+            <div class="more-text">
+              The platform generates comprehensive "Market Readiness Audits" that link specific automated simulations to financial margin protection and failure prevention. Provides Resilience and Compliance Reporting showing how compiled "Growth Logic" has reduced "Capital-at-Risk"  aligning with UK 2025 SME productivity targets and Net Zero transition requirements. Every decision is delivered as a prioritised, KPI-style Strategic Intelligence Report.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Competitor Comparison -->
+      <div style="margin-top:60px;">
+        <div class="label-tag">Competitor Analysis</div>
+        <h2 class="section-h2 dark" style="margin-bottom:8px;">How AI Market-Entry Strategy Simulator Compares</h2>
+        <div class="section-divider divider-blue"></div>
+        <p class="para-dark" style="max-width:700px;margin-bottom:0;">The AI Market-Entry Strategy Simulator is the only platform combining predictive forecasting, decision logic cloning, and outcome-linked memory in one modular SaaS platform tailored to the UK SME segment.</p>
+        <div class="comp-table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Feature / Capability</th>
+                <th>Enterprise Platforms (AlphaSense)</th>
+                <th>Niche B2B Tools (ZoomInfo)</th>
+                <th>General LLMs / Excel</th>
+                <th style="background:var(--blue-light);">AI Strategy Simulator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Integrated Strategy Lifecycle</td><td class="no">No (Static Reporting)</td><td class="no">No (Sales Focus)</td><td class="no">No</td><td class="yes highlight-col">✓ Automated signal-to-action</td></tr>
+              <tr><td>Reverse-Outcome Simulation</td><td class="no">No</td><td class="no">No</td><td class="no">Limited (Manual)</td><td class="yes highlight-col">✓ Proprietary Reverse Engine</td></tr>
+              <tr><td>UK-specific SME Benchmarks</td><td class="no">Limited (Global Focus)</td><td class="no">Digital Signals Only</td><td class="no">No</td><td class="yes highlight-col">✓ Focused on UK ONS/SME Logic</td></tr>
+              <tr><td>Success DNA & Signal Mapping</td><td class="no">No</td><td class="no">Checklists Only</td><td class="no">No</td><td class="yes highlight-col">✓ Mapping market intent to viability</td></tr>
+              <tr><td>Outcome-Learning Strategy Memory</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Integrated failure/success matching</td></tr>
+              <tr><td>Strategy Equity Analytics</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Risk-to-Margin tracking</td></tr>
+              <tr><td>Federated Strategy Network (FSLN)</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Anonymised Sector Benchmarking</td></tr>
+              <tr><td>Cost Structure</td><td class="no">High Annual Fee (£5k+)</td><td class="no">Seat-based Premium</td><td class="no">Low</td><td class="yes highlight-col">✓ SME-optimised SaaS + Risk Protection</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page platform -->
+
+
+<!-- PAGE: MARKET -->
+<div class="page" id="page-market">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 50%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 dark">A £2.4 Trillion SME Economy in Crisis.<br><span style="color:var(--blue-dark);">AI Market-Entry Simulator is the Solution.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">The UK SME sector encompasses 5.6 million private sector businesses generating approximately £2.4 trillion in total annual turnover (ONS, 2024). The global market for AI-driven business strategy and predictive expansion analytics was estimated at USD 15.8 billion in 2024, projected to grow to USD 21.2 billion in 2025 with a CAGR of 24.5% through 2034. The UK SME technology and predictive analytics market was valued at approximately £12.4 billion in 2024.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Market Data & Intelligence</div>
+      <h2 class="section-h2 dark">The Numbers Behind the Opportunity</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>UK SME Market by Target Segment (SAM £M)</h4>
+          <p>Addressable market across UK business hubs and SME types</p>
+          <div class="chart-wrap"><canvas id="chartSector"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Key SME Strategic Pain Points  UK Leaders Survey</h4>
+          <p>Primary challenges driving adoption of AI Market-Entry Strategy Simulator</p>
+          <div class="chart-wrap"><canvas id="chartRootCause"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>AI Market-Entry Simulator vs Competitors  Capability Radar</h4>
+          <p>Platform capabilities vs. existing market alternatives</p>
+          <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Global AI Strategy Analytics Market Growth 2022–2034</h4>
+          <p>Global market growth (USD B) + UK AI adoption trajectory (%)</p>
+          <div class="chart-wrap"><canvas id="chartGrowth"></canvas></div>
+        </div>
+      </div>
+      <div class="charts-grid" style="grid-template-columns:1fr;margin-top:32px;">
+        <div class="chart-card">
+          <h4>Platform Feature Comparison  AI Market-Entry Simulator vs Market Average</h4>
+          <p>Capability scores across key strategy intelligence dimensions (out of 100)</p>
+          <div class="chart-wrap"><canvas id="chartPerf"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">Financial Projections</div>
+      <h2 class="section-h2 white">3-Year Revenue Trajectory</h2>
+      <div class="section-divider divider-white"></div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">£60K</div>
+          <div class="stat-lbl">Year 1 Revenue · 75 active SME clients · Luton & London pilots · SaaS + Integration Setup fees</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">£305K</div>
+          <div class="stat-lbl">Year 2 Revenue · 100+ locations · Full UK launch · £32K net profit · Manchester-Birmingham expansion</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">£616K</div>
+          <div class="stat-lbl">Year 3 Revenue · 250+ UK SME firms · £87K net profit · Canada/Australia pilots · FSLN scaling</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">25+</div>
+          <div class="stat-lbl">High-value UK-based AI and strategic operations roles created by Year 5 at platform maturity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page market -->
+
+
+<!-- PAGE: PROCESS -->
+<div class="page" id="page-process">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 50%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">How It Works</div>
+      <h2 class="section-h2 dark">From Intuitive Guesswork<br>to <span style="color:var(--blue-dark);">Data-Supported Probabilistic Modelling</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">AI Market-Entry Strategy Simulator operates as a closed-loop strategic intelligence lifecycle  capturing, diagnosing, simulating, and continuously evolving your business's expansion logic, so every market decision is grounded in real AI intelligence, not guesswork or reactive intuition.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request a Demo →</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Modules</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">The 6-Phase Strategy Intelligence Lifecycle</div>
+      <h2 class="section-h2 dark">A Complete Strategy Intelligence Loop  Not Just a Forecast</h2>
+      <div class="section-divider divider-blue"></div>
+
+      <!-- Phase 1 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 01 · Assess</div>
+          <h3 class="step-h3">Establish Your Success DNA Baseline</h3>
+          <p class="step-p">AI Market-Entry Strategy Simulator ingests your brand data  target markets, operational constraints, sector categories, and financial capacity  to build a comprehensive Expansion Strategy Ontology (ESO). Then runs your first set of strategic diagnostics to establish baseline Success DNA and Risk scores.</p>
+          <p class="step-p">The Assessment phase surfaces the hidden cost of unmanaged strategic lag  giving you a precise, data-driven view of your "Strategic Intelligence Gap" before any capital is committed.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Automated ESO Setup</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Baseline Success DNA Report</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Zero Code Required</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <div class="img-placeholder">
+            <img src="aimarket10.jpg" class="process-img">
+            <span>Assess Strategy Baseline</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="process-step">
+        <div class="step-img">
+          <div class="img-placeholder">
+            <img src="aimarket11.jpg" class="process-img">
+            <span>Monitor Market Signals</span>
+          </div>
+        </div>
+        <div>
+          <div class="step-num">Phase 02 · Monitor</div>
+          <h3 class="step-h3">Real-Time Market Signal Monitoring</h3>
+          <p class="step-p">The Monitoring Engine ingests live signals from ONS trade indicators, local footfall data, competitor pricing movements, and macro-economic shifts  tracking market sentiment, demand velocity, and regional risk on a continuous basis. Automated alerts flag at-risk expansion scenarios the moment they emerge.</p>
+          <p class="step-p">Think of it as a 24/7 strategy analyst watching every market signal  objective, continuous, and immediately actionable.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Live Strategy Dashboard</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Automated Risk Alerts</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>ONS/Companies House Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 03 · Diagnose</div>
+          <h3 class="step-h3">Expansion Delta Diagnostics  Catch Failures Before They Cost You</h3>
+          <p class="step-p">The EDD engine cross-checks actual market conditions against expected viability benchmarks. Local demand saturation? Energy-cost lag? Competitor price pressure? The EDD catches them all and automatically deconstructs the change into a structured "Strategy Resilience Report" with prioritised action items.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Automated Friction Detection</span>
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>CFO-Ready Strategy Reports</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <div class="img-placeholder">
+            <img src="aimarket12.jpg" class="process-img">
+            <span>Diagnose Strategy Risks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="process-step">
+        <div class="step-img">
+          <div class="img-placeholder">
+            <img src="aimarket13.jpg" class="process-img">
+            <span>Simulate & Intervene</span>
+          </div>
+        </div>
+        <div>
+          <div class="step-num">Phase 04 · Simulate</div>
+          <h3 class="step-h3">Reverse-Outcome Simulation  Test Before You Invest</h3>
+          <p class="step-p">When market conditions shift, the Signal-to-Action Auto-Synthesis automatically converts macro-economic signals into multi-step strategic workflows. The Reverse-Outcome Simulation Engine identifies the exact business conditions required to reach your financial targets.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Automated Scenario Modelling</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>What-If Strategy Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 05 · Benchmark</div>
+          <h3 class="step-h3">Federated Strategy Benchmarking  Learn From the Best</h3>
+          <p class="step-p">The FSLN enables anonymised "Success DNA" benchmarks from UK SME sectors to improve predictive models continuously. Trends from high-performing retailers in London can inform a Birmingham service firm's expansion strategy without revealing sensitive commercial data.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Sector-Wide Strategy Insights</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Privacy-Safe Benchmarking</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <div class="img-placeholder">
+            <img src="aimarket14.jpg" class="process-img">
+            <span>Federated Strategy Network</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 6 -->
+      <div class="process-step">
+        <div class="step-img">
+          <div class="img-placeholder">
+           <img src="aimarket15.jpg" class="process-img">
+            <span>Performance Reporting</span>
+          </div>
+        </div>
+        <div>
+          <div class="step-num">Phase 06 · Report</div>
+          <h3 class="step-h3">KPI-Style Reporting  From Strategic Data to Confident Decisions</h3>
+          <p class="step-p">Every insight is delivered as a prioritised, KPI-style Strategic Intelligence Report  not raw data exports. Business teams receive Success DNA Scores, Market Readiness metrics, Capital-at-Risk alerts, and ranked action items ready for immediate deployment to stakeholders and investors.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Strategy & Risk Scores</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Audit-Ready Compliance Reports</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Prioritised Action Items</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end page process -->
+
+
+<!-- PAGE: FAQ -->
+<div class="page" id="page-faq">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 60%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">FAQ</div>
+      <h2 class="section-h2 dark">Frequently Asked Questions</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Everything you need to know about AI Market-Entry Strategy Simulator and what it means for your business's expansion confidence in the AI intelligence era.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container" style="max-width:840px;">
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is AI Market-Entry Strategy Simulator and why does my business need it?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">AI Market-Entry Strategy Simulator is an AI-based decision intelligence platform solving the systemic strategic crisis facing UK SMEs  specifically the "Strategic Intelligence Gap" where market expansion is still dominated by reactive, intuition-based decision-making. Unlike standard financial forecasting tools or static spreadsheets that treat expansion as a linear projection of the past, this platform establishes a continuous simulation lifecycle that links historical performance, real-time demand indicators, and automated risk-sensitivity analysis. Pilot deployments showed a 30–45% increase in planning speed and an 18% reduction in expansion risk errors.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How is this different from traditional market research or consultancy?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Traditional market research and consultancy serve as reactive intelligence silos  they report what happened in the past but cannot simulate what will happen in the future. AI Market-Entry Strategy Simulator operates at the "strategic decision window"  the intelligence layer that intervenes in real time to model scenarios, convert market signals, and coordinate strategic teams during expansion planning. The platform is architecturally incapable of being replicated by legacy consultancy approaches, which lack the cross-functional logic to link macro-economic conditions to local business viability during a live expansion decision.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>Which existing systems does AI Market-Entry Strategy Simulator integrate with?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">The platform is built as infrastructure-agnostic  it sits above any underlying data source including internal ERP, cloud accounting systems (Xero/Sage), Companies House APIs, and local footfall data sensors. It connects via secure "Strategic Logic Nodes" (£600 one-off setup per site) that capture live signals from existing business systems without requiring a full technology replacement. Integration is typically completed within hours, and the platform can integrate with ONS trade indicators and UK-specific market data sources automatically.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is "Success DNA" and why does preserving it matter?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Success DNA is the proprietary expansion logic that experienced founders and managers carry  knowing when to enter a market, which locations convert in which economic climates, and how to coordinate a growth team under capital pressure. When senior managers depart, this knowledge is permanently lost, leading to a bottleneck where 80% of expansion tasks require manual founder oversight to prevent "strategic drift". AI Market-Entry Strategy Simulator captures and encodes this institutional intelligence into machine-executable "Strategy Objects", ensuring new business development hires can reach strategic proficiency in 12 days instead of a historical average of 50 days.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>Is AI Market-Entry Strategy Simulator compliant with UK regulations?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Yes. The platform is architecturally designed to comply with UK GDPR, ICO guidance on AI and Data Protection, and the UK's Principles-Based AI Framework (DSIT). The platform prioritises safety, transparency, and accountability  core architectural design principles. Secure data integration layers with strict adherence to ICO guidance ensure sensitive commercial data and expansion plans are captured without compromising privacy standards. The Machine-in-the-Loop Growth Index ensures that while the platform automates risk detection, a human oversight layer remains for final capital allocation decisions, satisfying UK corporate governance and responsible AI standards.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What sectors and business types does AI Market-Entry Strategy Simulator serve?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">The platform is purpose-built for UK mid-market retailers, service-based SMEs, hospitality groups, ed-tech providers, and e-commerce startups  the 5.6 million independent operators underserved by expensive enterprise consultancy. It is particularly powerful for multi-site retail chains needing unified cross-site strategic DNA, and for founder-led SMEs where the founder is the primary source of expansion logic and needs to clone their expertise to scale a reliable growth team.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How do I get started with AI Market-Entry Strategy Simulator?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Getting started is simple  no code required. After selecting your plan (from £50/month), you complete a Success DNA setup session (approximately 60 minutes) where you input your operational data, sector categories, and target markets. Secure Strategic Logic Nodes are then configured to connect existing business systems. Your first Strategy Intelligence Dashboard goes live within 24–48 hours, and our Strategy Success team guides you through the onboarding process to ensure you extract maximum value from day one.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page faq -->
+
+
+<!-- PAGE: PRICING -->
+<div class="page" id="page-pricing">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 60%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container" style="text-align:center;">
+      <div class="label-tag" style="justify-content:center;">Pricing</div>
+      <h2 class="section-h2 dark">Simple, Transparent Plans<br>for Every SME Size</h2>
+      <div class="section-divider divider-blue divider-center"></div>
+      <p class="para-dark" style="max-width:580px;margin:0 auto;">From independent sole traders to national multi-site groups  AI Market-Entry Strategy Simulator has a plan designed for your strategic intelligence needs. SME-optimised pricing starting from just £50/month.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Starter</div>
+          <div class="price-title">Starter Plan</div>
+          <div class="price-amount">£50<span>/mo</span></div>
+          <p class="price-desc">For independent startups, sole traders, and local micro-businesses needing core demand forecasting and single-site strategy simulation.</p>
+          <ul class="price-features">
+            <li>Basic demand forecasting</li>
+            <li>Single-site market simulation</li>
+            <li>Success DNA visualisation</li>
+            <li>Standard market data integration</li>
+            <li>Monthly Strategy Intelligence Report</li>
+            <li>Standard onboarding support</li>
+            <li>UK GDPR compliant data handling</li>
+          </ul>
+          <button class="btn-secondary" onclick="showPage('contact')">Get Started</button>
+        </div>
+        <div class="price-card featured">
+          <div class="featured-label">Most Popular</div>
+          <div class="price-tier">Professional</div>
+          <div class="price-title">Professional Plan</div>
+          <div class="price-amount">£150<span>/mo</span></div>
+          <p class="price-desc">For growing SMEs, regional franchises, and scale-ups needing full Reverse-Outcome Simulation and Expansion Delta Diagnostics.</p>
+          <ul class="price-features">
+            <li>Full Reverse-Outcome Simulation Engine</li>
+            <li>Expansion Delta Diagnostics (EDD)</li>
+            <li>Cloud accounting integration (Xero/Sage)</li>
+            <li>Signal-to-Action Auto-Synthesis</li>
+            <li>What-if scenario testing (unlimited)</li>
+            <li>Weekly Strategy Intelligence Reports</li>
+            <li>Priority Strategy Success support</li>
+            <li>Companies House API integration</li>
+          </ul>
+          <button class="btn-primary" onclick="showPage('contact')">Start Free Trial</button>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Enterprise</div>
+          <div class="price-title">Enterprise Plan</div>
+          <div class="price-amount">£300<span>/mo</span></div>
+          <p class="price-desc">For regional groups, venture hubs, and multi-site franchises needing FSLN access, Strategic Integration Setup, and dedicated Strategy Success management.</p>
+          <ul class="price-features">
+            <li>Federated Strategy Logic Network (FSLN)</li>
+            <li>Strategic Integration Setup included</li>
+            <li>Custom ESO configuration</li>
+            <li>Dedicated Strategy Success Manager</li>
+            <li>Multi-site Success DNA benchmarking</li>
+            <li>Audit-ready compliance reports</li>
+            <li>API licensing capabilities</li>
+            <li>International market pilot support</li>
+          </ul>
+          <button class="btn-secondary" onclick="showPage('contact')">Contact Us</button>
+        </div>
+      </div>
+
+      <div style="margin-top:60px;">
+        <div class="label-tag">Professional Add-Ons</div>
+        <h3 style="font-family:var(--display);font-size:24px;font-weight:700;color:var(--text-dark);margin-bottom:8px;">Additional Services</h3>
+        <div class="section-divider divider-blue"></div>
+        <div class="addons-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px;">
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-plug"></i></div>
+            <h4>Strategic Integration Setup</h4>
+            <p>One-time setup for "StrategyOps" nodes and retrofit configuration of local data feeds and cloud accounting APIs. Setup fee of <strong style="color:var(--blue-dark);">£600 per site</strong> for initial data/API configuration.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-search-dollar"></i></div>
+            <h4>Strategic Equity Audit</h4>
+            <p>Specialised multi-sector expansion baseline validation and Strategy Ontology Orchestration Setups. Onboarding fee of <strong style="color:var(--blue-dark);">£500</strong> based on Sector/Expansion complexity.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-chart-network"></i></div>
+            <h4>Premium Strategy Insights</h4>
+            <p>Advanced sector benchmarking and "Strategic Equity" growth insights. Annual Insights Subscription: <strong style="color:var(--blue-dark);">£1,500–£4,000</strong> per institution.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-globe"></i></div>
+            <h4>International Expansion Support</h4>
+            <p>Platform configuration for Canada, Australia, and UAE markets including regional economic framework mapping and local market data integration. <strong style="color:var(--blue-dark);">Custom pricing.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page pricing -->
+
+
+<!-- PAGE: CONTACT -->
+<div class="page" id="page-contact">
+  <section style="background:linear-gradient(140deg,#D0E4FF 0%,#B8D4FF 60%,#90C0FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Contact & Demo</div>
+      <h2 class="section-h2 dark">
+        Request a Demo or<br>
+        <span style="color:var(--blue-dark);">Join Our Pilot Programme</span>
+      </h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">
+        Our personalised demos show your business's actual Strategy Intelligence scores and Market-Entry Simulation dashboard live, in real time  using your real market context.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-form">
+          <h3>Book Your Platform Demo</h3>
+          <p>Fill in your details and our Strategy Success team will contact you within 24 hours.</p>
+
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
+            <input type="hidden" name="subject" value="New AI Market-Entry Strategy Simulator Demo Request">
+            <input type="hidden" name="from_name" value="AI Market-Entry Strategy Simulator Website">
+
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your@business.co.uk" required>
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+44 7XXX XXXXXX">
+            </div>
+
+            <div class="form-group">
+              <label>Business / Company Name</label>
+              <input type="text" name="business_name" placeholder="Your business or company name">
+            </div>
+
+            <div class="form-group">
+              <label>Business Type</label>
+              <select name="business_type">
+                <option>Independent Retailer / SME</option>
+                <option>Multi-Site Franchise / Group</option>
+                <option>E-Commerce / Tech Startup</option>
+                <option>Service-Based Business</option>
+                <option>Founder-Led SME</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>What are you most interested in?</label>
+              <textarea name="message" placeholder="Tell us about your expansion challenges, current strategy tools, or the features you'd like to explore..." required></textarea>
+            </div>
+
+            <button class="btn-primary" style="width:100%;justify-content:center;" type="submit">
+              Request Demo →
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h3>Why Book a Demo?</h3>
+          <p>Our personalised demos show your business's actual market-entry baseline, Strategy Intelligence dashboard, and Capital-at-Risk scores using your real operational context  not generic examples or static presentations. We demonstrate how the Expansion Strategy Ontology (ESO), Expansion Delta Diagnostics (EDD), and Reverse-Outcome Simulation Engine work together to reduce strategic lag, improve decision confidence, protect capital, and convert market signals into profitable expansion actions in real time.</p>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div class="text">
+              <strong>Email Us</strong>
+              <span>aimarketentrystrategysimulatoruk@outlook.com</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div class="text">
+              <strong>Phone</strong>
+              <span>+44 7985 704326 · Dilip Podishetty</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="text">
+              <strong>UK Headquarters</strong>
+              <span>Luton, Bedfordshire & London, United Kingdom</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div class="text">
+              <strong>Response Time</strong>
+              <span>Within 24 hours · Mon–Fri 9am–6pm GMT</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="text">
+              <strong>Data Privacy</strong>
+              <span>UK GDPR · ICO Compliant · ESO Secured</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-globe"></i></div>
+            <div class="text">
+              <strong>Expansion Targets</strong>
+              <span>UK → Canada → Australia → UAE (Year 3–5)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">AI Market-Entry Strategy Simulator</div>
+        <p class="footer-desc">The UK's premier AI-powered decision intelligence platform for SME market expansion  measuring, modelling, and optimising every strategic decision in real time. Decode Success. Scale with Confidence. Simulate. Validate. Execute.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">UK GDPR Compliant</span>
+          <span class="footer-badge">ICO Registered</span>
+          <span class="footer-badge">Net Zero Aligned</span>
+          <span class="footer-badge">AI Framework Aligned</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Expansion Intelligence Engine</a>
+          <a onclick="showPage('platform')">Reverse-Outcome Simulation</a>
+          <a onclick="showPage('platform')">Expansion Delta Diagnostics</a>
+          <a onclick="showPage('platform')">Signal-to-Action Auto-Synthesis</a>
+          <a onclick="showPage('platform')">Federated Strategy Logic Network</a>
+          <a onclick="showPage('platform')">Machine-in-the-Loop Growth Index</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About Us</a>
+          <a onclick="showPage('about')">Dilip Podishetty · Founder & CEO</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing & Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+          <a onclick="showPage('contact')">Pilot Programme</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Mid-Market UK Retailers</a>
+          <a onclick="showPage('platform')">Multi-Site Service Franchises</a>
+          <a onclick="showPage('platform')">E-commerce & Tech Startups</a>
+          <a onclick="showPage('platform')">Founder-led SMEs</a>
+          <a onclick="showPage('pricing')">Starter · £50/mo</a>
+          <a onclick="showPage('pricing')">Professional · £150/mo</a>
+          <a onclick="showPage('pricing')">Enterprise · £300/mo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>© 2026 <span>AI Market-Entry Strategy Simulator</span> · Luton & London, UK · UK GDPR Compliant · by Dilip Podishetty</p>
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ─── CHART THEME ────────────────────────────── */
+const BLU='rgba(10,36,99,1)';
+const BLU2='rgba(27,79,216,0.85)';
+const BLU3='rgba(27,79,216,0.45)';
+const LBLU='rgba(0,198,255,0.9)';
+const LBLU2='rgba(0,198,255,0.45)';
+const GRID='rgba(10,36,99,0.07)';
+const MUTED='rgba(26,42,107,0.8)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+function initMarketCharts(){
+  // UK SME SAM by Segment
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Mid-Market Retailers','Service Franchises','E-commerce & Tech','Founder-led SMEs'],
+      datasets:[{
+        label:'SAM (£ Millions)',
+        data:[180,140,95,120],
+        backgroundColor:[BLU2,BLU3,LBLU2,LBLU],
+        borderRadius:6,barPercentage:0.6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'£'+v+'M'}}}}
+  });
+
+  // Pain Points Doughnut
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Strategic Intelligence Gap (82%)','Static Spreadsheets Insufficient (78%)','No Predictive Strategy Tools (88%)','Strategic Lag from Consultancy (64%)','Fear of Expansion Failure (53%)'],
+      datasets:[{
+        data:[82,78,88,64,53],
+        backgroundColor:[BLU2,BLU3,LBLU,LBLU2,'rgba(0,198,255,0.2)'],
+        borderColor:['rgba(27,79,216,0.9)','rgba(27,79,216,0.6)','rgba(0,198,255,0.9)','rgba(0,198,255,0.6)','rgba(0,198,255,0.3)'],
+        borderWidth:1.5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  // Radar Competitive
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Integrated Strategy Lifecycle','Reverse-Outcome Simulation','UK-Specific SME Benchmarks','Success DNA Mapping','Outcome-Learning Memory','Strategy Equity Analytics'],
+      datasets:[
+        {label:'AI Market-Entry Simulator',data:[5,5,5,5,5,5],backgroundColor:'rgba(0,198,255,0.1)',borderColor:LBLU,borderWidth:2,pointBackgroundColor:LBLU},
+        {label:'AlphaSense (Enterprise)',data:[3,1,2,1,1,1],backgroundColor:'rgba(27,79,216,0.06)',borderColor:BLU3,borderWidth:1.5,pointBackgroundColor:BLU3},
+        {label:'ZoomInfo (B2B Tools)',data:[1,1,1,2,1,1],backgroundColor:'rgba(10,36,99,0.05)',borderColor:'rgba(10,36,99,0.4)',borderWidth:1.5,pointBackgroundColor:'rgba(10,36,99,0.4)'},
+        {label:'General LLMs / Excel',data:[2,1,1,1,1,1],backgroundColor:'rgba(0,198,255,0.04)',borderColor:'rgba(0,198,255,0.3)',borderWidth:1.5,pointBackgroundColor:'rgba(0,198,255,0.3)'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(0,198,255,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  // Market Growth
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2028','2030','2034'],
+      datasets:[
+        {label:'Global AI Strategy Analytics Market (USD B)',data:[8,11,15.8,21.2,28,48,75,140],backgroundColor:BLU3,borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'UK SME AI Adoption %',data:[null,3,6,12,20,35,55,80],borderColor:LBLU,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:LBLU,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+
+  // Performance Comparison
+  new Chart(document.getElementById('chartPerf').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Integrated Strategy Lifecycle','Reverse-Outcome Simulation','UK SME Benchmarks','Success DNA Mapping','FSLN Network','Strategy Equity Analytics'],
+      datasets:[
+        {label:'AI Market-Entry Strategy Simulator',data:[97,95,98,96,94,97],backgroundColor:BLU2,borderRadius:5,barPercentage:0.35},
+        {label:'Legacy Market Average',data:[5,2,4,1,0,2],backgroundColor:LBLU2,borderRadius:5,barPercentage:0.35}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' pts'}}}}
+  });
+}
+</script>
+</body>
+</html>
