@@ -566,7 +566,7 @@ footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
   .hero-inner > div:last-child{display:none;}
   .hero .hero-mini-stats{display:none;}
   .stats-grid{grid-template-columns:1fr 1fr;}
-  .platform-grid{grid-template-columns:1fr;}
+  .platform-grid{grid-template-columns:1fr !important;}
   .why-grid{grid-template-columns:1fr 1fr;}
   .pricing-grid{grid-template-columns:1fr;}
   .price-card.featured{transform:scale(1);}
@@ -574,11 +574,13 @@ footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
   .step-img{aspect-ratio:16/9;}
   .contact-wrap{grid-template-columns:1fr;}
   .charts-grid{grid-template-columns:1fr;}
-  .founders-grid{grid-template-columns:1fr;}
+  .founders-grid{grid-template-columns:1fr !important;}
   .footer-grid{grid-template-columns:1fr 1fr;}
   .footer-bottom-bar{flex-direction:column;align-items:flex-start;gap:10px;}
   .footer-bottom-links{flex-wrap:wrap;gap:12px;}
   [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:1fr !important;}
+  [style*="grid-template-columns:repeat(2,1fr)"]{grid-template-columns:1fr !important;}
+  [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important;}
   .addons-grid{grid-template-columns:1fr !important;}
 }
 @media(max-width:600px){
